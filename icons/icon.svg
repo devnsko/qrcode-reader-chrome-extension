@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="QR Reader">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2E2922"/>
+      <stop offset="100%" stop-color="#16140F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="30" fill="url(#tile)"/>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="none" stroke="#4C453A" stroke-width="3"/>
+
+  <!-- finder patterns: 3x3 module rings on a 7x7 grid (module = 12px, origin 22) -->
+  <g fill="none" stroke="#F4EFE4" stroke-width="12">
+    <rect x="28" y="28" width="24" height="24" rx="4"/>
+    <rect x="76" y="28" width="24" height="24" rx="4"/>
+    <rect x="28" y="76" width="24" height="24" rx="4"/>
+  </g>
+
+  <!-- data modules in the free quadrant -->
+  <g fill="#F4EFE4">
+    <rect x="70" y="70" width="12" height="12" rx="3"/>
+    <rect x="94" y="70" width="12" height="12" rx="3"/>
+    <rect x="82" y="82" width="12" height="12" rx="3"/>
+    <rect x="70" y="94" width="12" height="12" rx="3"/>
+  </g>
+  <rect x="94" y="94" width="12" height="12" rx="3" fill="#D4653C"/>
+</svg>
