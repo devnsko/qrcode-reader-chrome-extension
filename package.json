@@ -1,0 +1,30 @@
+{
+  "name": "qrcode-reader-chrome-extension",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Chrome extension that decodes QR codes from the current tab, an image file, or the clipboard — entirely on-device.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Dev.nsko <https://github.com/devnsko>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devnsko/qrcode-reader-chrome-extension.git"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "check": "npm run lint && npm test",
+    "icons": "node scripts/icons.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^9.18.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "sharp": "^0.33.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

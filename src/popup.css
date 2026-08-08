@@ -1,0 +1,601 @@
+/* ---------------------------------------------------------------------------
+   QR Reader — popup styling
+
+   Warm, printed-paper palette: sand and ink rather than pure black-on-white,
+   a serif for headings, and soft warm shadows instead of hard hairlines.
+   Light and dark are both first-class; the toggle sets data-theme on <html>
+   and `prefers-color-scheme` handles everything else.
+--------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --paper: #f6f2ea;
+  --paper-grain: rgba(120, 100, 70, 0.05);
+  --surface: #fffdf8;
+  --surface-sunk: #f1ebe0;
+
+  --ink: #221f1a;
+  --ink-muted: #5c554b;
+  --ink-faint: #8d8578;
+
+  --line: #e2d9c9;
+  --line-strong: #cfc3ad;
+
+  --accent: #a8492a;
+  --accent-hover: #8e3c21;
+  --accent-tint: #f9ebe3;
+  --accent-ink: #fffaf5;
+
+  --pine: #2f6a55;
+  --alarm: #a32f2f;
+
+  --shadow-sm: 0 1px 2px rgba(78, 58, 30, 0.1);
+  --shadow-md: 0 6px 18px -8px rgba(78, 58, 30, 0.35);
+  --shadow-lift: 0 10px 30px -12px rgba(60, 44, 22, 0.45);
+
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  --serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --paper: #16150f;
+    --paper-grain: rgba(255, 236, 200, 0.035);
+    --surface: #201d17;
+    --surface-sunk: #1a1812;
+
+    --ink: #f2ece0;
+    --ink-muted: #b6ad9d;
+    --ink-faint: #837b6d;
+
+    --line: #322e25;
+    --line-strong: #443e32;
+
+    --accent: #e0794f;
+    --accent-hover: #ee8a60;
+    --accent-tint: #2c1d15;
+    --accent-ink: #1a120c;
+
+    --pine: #79b79c;
+    --alarm: #e07a70;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 6px 18px -8px rgba(0, 0, 0, 0.7);
+    --shadow-lift: 0 10px 30px -12px rgba(0, 0, 0, 0.8);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #16150f;
+  --paper-grain: rgba(255, 236, 200, 0.035);
+  --surface: #201d17;
+  --surface-sunk: #1a1812;
+
+  --ink: #f2ece0;
+  --ink-muted: #b6ad9d;
+  --ink-faint: #837b6d;
+
+  --line: #322e25;
+  --line-strong: #443e32;
+
+  --accent: #e0794f;
+  --accent-hover: #ee8a60;
+  --accent-tint: #2c1d15;
+  --accent-ink: #1a120c;
+
+  --pine: #79b79c;
+  --alarm: #e07a70;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 18px -8px rgba(0, 0, 0, 0.7);
+  --shadow-lift: 0 10px 30px -12px rgba(0, 0, 0, 0.8);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Class selectors below set `display`, which would otherwise out-specify the
+   user-agent rule for [hidden] and leave "hidden" elements on screen. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  width: 352px;
+  max-height: 580px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+
+  background-color: var(--paper);
+  /* A faint grain so the surface reads as paper rather than a flat panel. */
+  background-image: radial-gradient(var(--paper-grain) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* --- masthead ----------------------------------------------------------- */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wordmark img {
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+.wordmark h1 {
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.tagline {
+  margin: 1px 0 0;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.ghost-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.ghost-icon:hover {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+/* Only the glyph for the active theme mode is drawn. */
+.glyph {
+  display: none;
+}
+
+.ghost-icon[data-mode='auto'] .glyph-auto,
+.ghost-icon[data-mode='light'] .glyph-light,
+.ghost-icon[data-mode='dark'] .glyph-dark {
+  display: inline;
+}
+
+/* --- main scroll region ------------------------------------------------- */
+
+main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* --- buttons ------------------------------------------------------------ */
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+.action {
+  flex: 1;
+  padding: 9px 14px;
+  font: inherit;
+  font-weight: 550;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.action:hover:not(:disabled) {
+  border-color: var(--ink-faint);
+  box-shadow: var(--shadow-md);
+}
+
+.action:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.action:disabled {
+  cursor: progress;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+.action.primary {
+  flex: 2;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 78%, #000);
+}
+
+.action.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: color-mix(in srgb, var(--accent-hover) 70%, #000);
+}
+
+.action.small {
+  flex: none;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.link-button {
+  padding: 2px 4px;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.link-button:hover {
+  color: var(--alarm);
+}
+
+.assist {
+  margin: 10px 2px 0;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+kbd {
+  padding: 0.5px 4px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
+/* --- status line -------------------------------------------------------- */
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  background: var(--surface-sunk);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.status[data-tone='error'] {
+  color: var(--alarm);
+  border-color: color-mix(in srgb, var(--alarm) 35%, var(--line));
+  background: color-mix(in srgb, var(--alarm) 7%, var(--surface-sunk));
+}
+
+.status::before {
+  content: '';
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.status[data-tone='error']::before {
+  content: '!';
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 10px;
+  color: var(--alarm);
+  border-color: currentColor;
+  animation: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- result card -------------------------------------------------------- */
+
+.result {
+  margin-top: 12px;
+  padding: 12px 13px 11px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  animation: rise 0.18s ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.result-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.engine {
+  font-size: 10px;
+  color: var(--ink-faint);
+}
+
+.result-value {
+  margin: 6px 0 0;
+  max-height: 92px;
+  overflow-y: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.result-note {
+  margin: 7px 0 0;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.result-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 11px;
+}
+
+/* --- history ------------------------------------------------------------ */
+
+.history {
+  margin-top: 20px;
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.history-head h2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.history-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-item {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.history-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 4px;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+
+.history-open:hover {
+  background: var(--surface);
+}
+
+.history-kind {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+
+.history-kind[data-openable='true'] {
+  background: var(--pine);
+}
+
+.history-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+}
+
+.history-time {
+  flex: none;
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-delete {
+  flex: none;
+  width: 26px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink-faint);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.12s,
+    color 0.12s,
+    background-color 0.12s;
+}
+
+.history-item:hover .history-delete,
+.history-delete:focus-visible {
+  opacity: 1;
+}
+
+.history-delete:hover {
+  color: var(--alarm);
+  background: var(--surface);
+}
+
+.empty {
+  margin: 14px 2px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+/* --- drop overlay ------------------------------------------------------- */
+
+.dropzone {
+  position: fixed;
+  inset: 6px;
+  z-index: 20;
+  display: none;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(2px);
+}
+
+body.is-dragging .dropzone {
+  display: grid;
+}
+
+/* --- toast -------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  z-index: 30;
+  padding: 6px 13px;
+  font-size: 12px;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 100px;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

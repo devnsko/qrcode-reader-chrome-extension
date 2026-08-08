@@ -1,16 +1,36 @@
 {
-    "manifest_version": 3,
-    "name": "QR Code Scanner",
-    "version": "1.0",
-    "description": "Scanning QR codes directly from the browser screen",
-    "permissions": ["activeTab", "scripting", "storage"],
-    "action": {
-        "default_popup": "popup.html"
-    },
-    "background": {
-        "service_worker": "background.js"
-    },
-    "host_permissions": [
-        "<all_urls>"
-    ]
+  "manifest_version": 3,
+  "name": "QR Reader — scan codes on screen",
+  "short_name": "QR Reader",
+  "version": "2.0.0",
+  "description": "Scan any QR code on the page, from an image file, or from your clipboard. Decoding happens on your device — nothing is uploaded.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "storage"],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Scan QR code (Alt+Shift+Q)",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q"
+      },
+      "description": "Open QR Reader and scan the current tab"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'none'"
+  }
 }
